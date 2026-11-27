@@ -1,0 +1,572 @@
+/* =========================================================
+   Tina & Ivan — wedding invitation
+   Design source: Figma "Wedding" → page "Final" (Desktop 1440 / Mobile 412)
+   Mobile layout: < 760px · Desktop layout: ≥ 760px
+   ========================================================= */
+
+:root {
+  --bg: #fff8f5;
+  --ink: #221a15;
+  --accent: #8d4f28;
+  --btn: #765948;
+  --btn-hover: #5f4537;
+  --card: #f2dbc7;
+  --card-line: #e8c0af;
+  --card-shadow: #caaf97;
+  --line: #d7c2b8;
+  --hotel-line: #85746b;
+  --olive: #5f5e43;
+  --sage: #9c9a75;
+  --mint: #daebe1;
+
+  --serif: "Cormorant Infant", "Cormorant Garamond", Georgia, serif;
+  --script: "Great Vibes", "Brush Script MT", cursive;
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 1.25;
+  -webkit-font-smoothing: antialiased;
+}
+
+img { display: block; max-width: none; }
+h1, h2, h3, p { margin: 0; font-weight: inherit; }
+a { color: inherit; }
+
+.script { font-family: var(--script); font-weight: 400; line-height: 1.25; }
+.amp { font-size: .5em; vertical-align: .35em; margin: 0 .35em; }
+.deco { pointer-events: none; user-select: none; }
+
+/* Units: --m = 1 design px of the 412 mobile frame, --d = 1 design px of the 1440 desktop frame */
+.page {
+  container-type: inline-size;
+  --m: calc(100cqw / 412);
+  --d: calc(100cqw / 1440);
+  overflow-x: clip;
+  position: relative;
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 160px;
+  height: 39px;
+  padding: 0 22px;
+  border: 0;
+  border-radius: 24px;
+  background: var(--btn);
+  color: #fff;
+  font: 700 16px/1 var(--serif);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color .2s, transform .2s;
+}
+.btn:hover { background: var(--btn-hover); }
+.btn:active { transform: translateY(1px); }
+.btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+/* =========================================================
+   HERO
+   ========================================================= */
+.hero { position: relative; z-index: 2; }
+.hero__inner { position: relative; height: calc(770 * var(--m)); }
+
+.hero__top img,
+.hero__bottom img { position: absolute; height: auto; }
+.hero__top img    { left: calc(-25 * var(--m)); top: 0;                     width: calc(462 * var(--m)); }
+.hero__bottom img { left: calc(-51 * var(--m)); top: calc(333 * var(--m)); width: calc(513 * var(--m)); }
+
+.hero__body {
+  position: absolute;
+  inset: calc(104 * var(--m)) 16px auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.hero__kicker { font-weight: 400; font-size: max(14px, calc(16 * var(--m))); }
+.hero__names {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: calc(24 * var(--m));
+  font: 400 calc(52 * var(--m))/1.25 var(--script);
+  gap: calc(16 * var(--m));
+}
+.hero__names span { line-height: calc(65 * var(--m)); }
+.hero__amp { font-size: calc(20 * var(--m)); line-height: calc(25 * var(--m)) !important; }
+.hero__date {
+  margin-top: calc(16 * var(--m));
+  color: var(--accent);
+  font-weight: 700;
+  font-size: max(17px, calc(20 * var(--m)));
+  line-height: 1.4;
+}
+.hero__place { margin-top: calc(16 * var(--m)); font-size: max(14px, calc(16 * var(--m))); line-height: 1.2; }
+.hero__more {
+  margin-top: calc(40 * var(--m));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-weight: 700;
+  font-size: max(14px, calc(16 * var(--m)));
+  text-decoration: none;
+}
+.hero__more img { width: calc(62 * var(--m)); height: auto; animation: nudge 2.4s ease-in-out infinite; }
+@keyframes nudge { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(6px); } }
+
+/* =========================================================
+   WELCOME
+   ========================================================= */
+.welcome {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 24px 40px 80px;
+  position: relative;
+  z-index: 3;
+}
+.welcome__rings { width: 164px; height: auto; }
+.welcome__title { margin-top: 24px; font-size: 40px; line-height: 48px; }
+.welcome__families { margin-top: 24px; font-weight: 400; }
+.welcome__names { margin-top: 24px; font-size: 40px; line-height: 48px; }
+.welcome__names .amp { font-size: 20px; vertical-align: .4em; margin: 0 .9em; }
+.welcome__text { max-width: 332px; line-height: 20px; }
+.welcome__text--first { max-width: 280px; }
+.welcome__names + .welcome__text { margin-top: 24px; }
+.welcome__text + .welcome__text { margin-top: 20px; }
+
+/* =========================================================
+   GARLAND
+   ========================================================= */
+.garland { position: relative; height: calc(120 * var(--m)); }
+.garland img { position: absolute; left: calc(-51 * var(--m)); top: calc(-26 * var(--m)); width: calc(514 * var(--m)); height: auto; }
+
+/* =========================================================
+   CEREMONY + PROGRAM
+   ========================================================= */
+.section-title { font-size: 32px; line-height: 40px; text-align: center; letter-spacing: -.3px; }
+.section-title--lg { font-size: 36px; line-height: 45px; }
+.section-sub { text-align: center; }
+
+.ceremony { padding: 40px 0; display: flex; flex-direction: column; align-items: center; }
+
+.venue {
+  position: relative;
+  width: min(372px, calc(100cqw - 24px));
+  aspect-ratio: 372 / 593;
+  margin-top: 8px;
+}
+.venue__frame { position: absolute; left: 0; top: 2.02%; width: 100%; height: 94.1%; }
+.venue__panel {
+  position: absolute;
+  left: 8.6%; top: 5.4%; width: 82.8%; height: 89.2%;
+  background-color: var(--mint);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0 0 0 -.18'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 30% 8% 0;
+  gap: 32px;
+}
+.venue__name { font-size: 32px; line-height: 40px; }
+.venue__panel p { max-width: 188px; line-height: 19px; }
+.venue__villa { width: 71.1%; height: auto; margin-top: -2px; }
+
+.btn-row { display: flex; gap: 8px; margin-top: 8px; }
+.btn-row .btn { min-width: 0; width: 162px; padding: 0 10px; }
+
+.program { padding: 64px 0 60px; display: flex; flex-direction: column; align-items: center; }
+
+.timeline { position: relative; width: 332px; height: 604px; margin-top: 40px; }
+.timeline__bottle { position: absolute; left: 125px; top: 0; width: 172px; height: 623px; }
+.timeline__list { list-style: none; margin: 0; padding: 0; }
+.tl {
+  position: absolute;
+  top: calc(var(--y) * 1px);
+  display: flex;
+  flex-direction: column;
+  white-space: nowrap;
+}
+.tl img { width: 40px; height: 40px; }
+.tl b { font-weight: 700; font-size: 16px; line-height: 19px; margin-top: 2px; }
+.tl time { font-size: 12px; line-height: 15px; }
+.tl::after { content: ""; position: absolute; top: 42px; width: 20px; height: 1px; background: var(--line); }
+.tl--l { right: calc(332px - 99px); align-items: flex-end; text-align: right; }
+.tl--l::after { right: -27px; }
+.tl--r { left: 227px; align-items: flex-start; text-align: left; }
+.tl--r::after { left: -29px; }
+
+/* =========================================================
+   INFO CARDS
+   ========================================================= */
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.card__title { font-size: 40px; line-height: 50px; }
+.card__title--sm { font-size: 32px; line-height: 40px; }
+.card__title--sm .amp { font-size: 20px; vertical-align: .3em; margin: 0 .7em; }
+.card__kicker { font-weight: 600; font-size: 20px; line-height: 24px; }
+.card__text { max-width: 302px; line-height: 20px; }
+.card__lead { max-width: 148px; font-weight: 700; line-height: 20px; letter-spacing: .1px; }
+.card__dancers { width: 288px; height: auto; }
+.card__gift { width: 148px; height: auto; }
+.card__label { font-weight: 400; font-size: 14px; line-height: 17px; }
+
+/* boxed card look (Gifts + Travel on mobile, all three on desktop) */
+.card--gifts,
+.card--travel {
+  width: min(364px, calc(100cqw - 24px));
+  background: var(--card);
+  border: 2px solid var(--card-line);
+  border-radius: 42px;
+  box-shadow: inset 0 0 13.8px var(--card-shadow);
+  padding: 42px 22px 40px;
+}
+
+/* Mobile dress code: no box, illustration first */
+.card--dress { padding: 40px 40px; }
+.card--dress .card__dancers { order: -1; margin-bottom: 16px; }
+.card--dress .card__text { max-width: 332px; margin-top: 16px; }
+
+.card--gifts { margin: 40px auto 80px; min-height: 523px; padding-top: 60px; }
+.card--gifts .card__lead { margin-top: 24px; }
+.card--gifts .card__gift { margin-top: 24px; }
+.card--gifts .card__text { margin-top: 24px; max-width: 280px; }
+
+.card--travel { margin: 0 auto 80px; padding-top: 40px; }
+.card--travel .card__label { margin-top: 24px; }
+.card--travel .card__label:first-of-type { margin-top: 24px; }
+.hotel + .card__label { margin-top: 29px; }
+
+.hotel {
+  position: relative;
+  width: 100%;
+  margin-top: 8px;
+  margin-bottom: 20px;
+  border: 1px solid var(--hotel-line);
+  border-radius: 16px;
+  padding: 24px 12px 40px;
+}
+.hotel__name { font-size: 40px; line-height: 41px; }
+.hotel__addr { font-weight: 700; line-height: 19px; }
+.hotel__code { margin-top: 24px; font-weight: 700; }
+.hotel__code span { color: var(--accent); margin-left: 4px; }
+.hotel__note { font-weight: 400; font-size: 12px; line-height: 15px; margin-top: 4px; }
+.hotel__btn { position: absolute; left: 50%; bottom: 0; transform: translate(-50%, 50%); }
+.hotel__btn:active { transform: translate(-50%, calc(50% + 1px)); }
+
+.hotel-list {
+  list-style: none;
+  width: 100%;
+  margin: 8px 0 0;
+  padding: 8px 16px;
+  border: 1px solid var(--hotel-line);
+  border-radius: 16px;
+}
+.hotel-list li { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 2px 0; }
+.hotel-list b { font-weight: 700; font-size: 20px; font-variant: all-small-caps; letter-spacing: .02em; line-height: 24px; }
+.hotel-list span { font-weight: 400; text-align: right; }
+
+.card__pavilion,
+.card__key { position: absolute; height: auto; z-index: 1; }
+.card__pavilion--desk { display: none; }
+.card__pavilion--mob { width: 126px; left: -52px; top: 18px; }
+.card__key { width: 100px; right: -23px; top: 450px; }
+
+/* =========================================================
+   RSVP
+   ========================================================= */
+.rsvp { position: relative; padding: calc(19 * var(--m)) 0 calc(39 * var(--m)); }
+.rsvp__band { display: none; }
+.rsvp__wrap {
+  position: relative;
+  width: calc(500 * var(--m));
+  height: calc(512 * var(--m));
+  left: calc(-44 * var(--m));
+}
+.rsvp__panel {
+  position: absolute;
+  left: calc(44 * var(--m));
+  top: calc(81 * var(--m));
+  width: calc(412 * var(--m));
+  height: calc(350 * var(--m));
+  background: var(--sage);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 0 calc(48 * var(--m));
+}
+.rsvp__title { font-size: 32px; line-height: 40px; letter-spacing: 6px; }
+.rsvp__panel p { margin-top: 20px; line-height: 19px; }
+.rsvp__deadline { font-weight: 700; }
+.rsvp__btn { margin-top: 24px; background: #d8c6c0; color: #454834; position: relative; z-index: 2; }
+.rsvp__btn:hover { background: #cbb5ad; }
+.rsvp__arch { position: absolute; left: 0; width: 100%; height: auto; }
+.rsvp__arch--top { top: 0; }
+.rsvp__arch--bottom { top: calc(161 * var(--m)); }
+
+/* =========================================================
+   END
+   ========================================================= */
+.end { position: relative; padding: 40px 0 60px; }
+.end__content { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; text-align: center; }
+.end__title { font-size: 32px; line-height: 36px; letter-spacing: 1px; }
+.end__text { margin-top: 32px; line-height: 19px; }
+.end__photo { position: relative; width: 240px; height: 240px; margin-top: 40px; }
+.end__img { position: absolute; left: 20px; top: 20px; width: 200px; height: 200px; border-radius: 50%; object-fit: cover; }
+.end__frame { position: absolute; left: -7px; top: -7px; width: 254px; height: 254px; }
+.end__dove { position: absolute; top: -45px; width: 221px; height: auto; }
+.end__dove--l { left: -75px; }
+.end__dove--r { right: -75px; }
+
+/* =========================================================
+   MOBILE ORDER (desktop order is source order)
+   ========================================================= */
+@media (max-width: 759px) {
+  .page { display: flex; flex-direction: column; }
+  .duo, .cards { display: contents; }
+  .hero       { order: 1; }
+  .welcome    { order: 2; }
+  .ceremony   { order: 3; }
+  .card--dress{ order: 4; }
+  .garland    { order: 5; }
+  .program    { order: 6; }
+  .card--gifts{ order: 7; }
+  .card--travel{ order: 8; }
+  .rsvp       { order: 9; }
+  .end        { order: 10; }
+  .card--gifts, .card--travel { align-self: center; }
+}
+
+@media (max-width: 380px) {
+  .timeline { transform: scale(.92); transform-origin: top center; margin-bottom: -48px; }
+  .hotel__name { font-size: 34px; }
+  .hotel-list span { font-size: 14px; }
+}
+
+/* =========================================================
+   DESKTOP ≥ 760px
+   ========================================================= */
+@media (min-width: 760px) {
+  /* Hero scales with the 1440 frame */
+  .hero__inner { height: calc(1024 * var(--d)); }
+  .hero__top img    { left: calc(-38 * var(--d)); top: calc(-320 * var(--d)); width: calc(1514 * var(--d)); }
+  .hero__bottom img { left: calc(-13 * var(--d)); top: calc(538 * var(--d));  width: calc(1467 * var(--d)); }
+  .hero__body { inset: calc(280 * var(--d)) 16px auto; }
+  .hero__kicker { font-size: max(16px, calc(24 * var(--d))); }
+  .hero__names {
+    flex-direction: row;
+    align-items: center;
+    gap: calc(40 * var(--d));
+    margin-top: calc(40 * var(--d));
+    font-size: max(46px, calc(80 * var(--d)));
+  }
+  .hero__names span { line-height: 1.25; }
+  .hero__amp { font-size: max(22px, calc(36 * var(--d))); line-height: 1.25 !important; }
+  .hero__date { margin-top: calc(40 * var(--d)); font-size: max(22px, calc(36 * var(--d))); line-height: 1; }
+  .hero__place { margin-top: calc(40 * var(--d)); font-size: max(16px, calc(24 * var(--d))); }
+  .hero__more { margin-top: calc(64 * var(--d)); font-size: max(16px, calc(24 * var(--d))); }
+  .hero__more img { width: max(44px, calc(62 * var(--d))); }
+
+  /* Welcome */
+  .welcome { padding: 200px 40px 80px; }
+  .welcome__rings { width: 234px; }
+  .welcome__title { margin-top: 40px; font-size: 64px; line-height: 64px; }
+  .welcome__families { margin-top: 36px; font-size: 24px; line-height: 29px; }
+  .welcome__names { margin-top: 40px; font-size: 64px; line-height: 80px; }
+  .welcome__names .amp { font-size: 32px; margin: 0 .75em; }
+  .welcome__text { max-width: 568px; font-size: 24px; line-height: 29px; }
+  .welcome__text--first { max-width: 440px; }
+  .welcome__names + .welcome__text { margin-top: 48px; }
+  .welcome__text + .welcome__text { margin-top: 29px; }
+
+  /* Garland */
+  .garland { height: calc(320 * var(--d)); }
+  .garland img { left: calc(-47 * var(--d)); top: calc(-144 * var(--d)); width: calc(1534 * var(--d)); }
+
+  /* Ceremony + Program side by side */
+  .duo {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    column-gap: clamp(24px, 9.4vw, 136px);
+    padding-top: 40px;
+  }
+  .ceremony, .program { width: 412px; padding: 0 0 40px; }
+  .ceremony .section-title { margin-bottom: 24px; }
+  .program .timeline { margin-top: 40px; }
+  .tl img { width: 44px; height: 44px; }
+  .tl b { font-size: 20px; line-height: 24px; margin-top: 0; }
+  .tl time { font-size: 14px; line-height: 17px; }
+  .tl::after { top: 42px; }
+
+  /* Cards row */
+  .cards {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 42px;
+    padding: 120px 24px 80px;
+  }
+  .card,
+  .card--gifts,
+  .card--travel {
+    width: 384px;
+    min-height: 532px;
+    margin: 0;
+    background: var(--card);
+    border: 1px solid var(--card-line);
+    border-radius: 42px;
+    box-shadow: inset 0 0 13.8px var(--card-shadow);
+    padding: 50px 41px 40px;
+  }
+  .card--travel { border-width: 2px; padding: 40px 21px 32px; }
+
+  .card--dress .card__dancers { order: 0; margin: 32px 0 0; }
+  .card--dress .card__kicker { margin-top: 16px; }
+  .card--dress .card__text { margin-top: 32px; max-width: 302px; }
+  .card--gifts .card__lead { margin-top: 35px; }
+  .card--gifts .card__gift { margin-top: 35px; }
+  .card--gifts .card__text { margin-top: 35px; max-width: 302px; }
+
+  .card__pavilion--desk { display: block; width: 141px; left: -81px; top: -53px; }
+  .card__pavilion--mob { display: none; }
+  .card__key { width: 139px; right: -63px; top: 431px; }
+
+  /* RSVP */
+  .rsvp { padding: 27px 0 67px; }
+  .rsvp__band { display: block; position: absolute; left: 0; right: 0; top: 207px; height: 280px; background: var(--olive); }
+  .rsvp__wrap { width: 571px; height: 639px; left: auto; margin: 0 auto; }
+  .rsvp__panel { left: 36px; top: 93px; width: 500px; height: 453px; padding: 0 40px; }
+  .rsvp__title { font-size: 40px; line-height: 50px; }
+  .rsvp__panel p { font-size: 20px; line-height: 24px; margin-top: 24px; }
+  .rsvp__btn { background: var(--btn); color: #fff; }
+  .rsvp__btn:hover { background: var(--btn-hover); }
+  .rsvp__arch--bottom { top: 239px; }
+
+  /* End */
+  .end { padding: 80px 0 120px; }
+  .end__title { max-width: none; font-size: 48px; line-height: 56px; padding: 0 200px; }
+  .end__text { margin-top: 40px; font-size: 24px; line-height: 29px; }
+  .end__photo { width: 320px; height: 320px; margin-top: 40px; }
+  .end__img { left: 0; top: 0; width: 320px; height: 320px; }
+  .end__frame { left: -38px; top: -38px; width: 395px; height: 395px; }
+  .end__dove { top: -87px; width: 537px; }
+  .end__dove--l { left: -156px; }
+  .end__dove--r { right: -163px; }
+}
+
+@media (min-width: 760px) and (max-width: 1100px) {
+  .end__title { padding: 0 140px; font-size: 40px; }
+  .end__dove { width: 360px; top: -40px; }
+  .end__dove--l { left: -150px; }
+  .end__dove--r { right: -150px; }
+}
+
+/* =========================================================
+   Reveal on scroll
+   ========================================================= */
+.js .reveal { opacity: 0; transform: translateY(24px); transition: opacity .9s ease, transform .9s ease; }
+.js .reveal.is-visible { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .js .reveal { opacity: 1; transform: none; transition: none; }
+  .hero__more img { animation: none; }
+}
+
+/* =========================================================
+   RSVP dialog
+   ========================================================= */
+.modal {
+  width: min(480px, calc(100vw - 24px));
+  max-height: calc(100dvh - 24px);
+  padding: 32px 28px 28px;
+  border: 1px solid var(--card-line);
+  border-radius: 28px;
+  background: var(--bg);
+  color: var(--ink);
+  box-shadow: 0 24px 60px rgba(34, 26, 21, .25), inset 0 0 13.8px rgba(202, 175, 151, .5);
+  overflow-y: auto;
+}
+.modal::backdrop { background: rgba(60, 50, 35, .55); backdrop-filter: blur(3px); }
+.modal[open] { animation: pop .3s ease; }
+@keyframes pop { from { opacity: 0; transform: translateY(12px) scale(.98); } }
+
+.modal__close {
+  position: absolute; top: 10px; right: 14px;
+  width: 40px; height: 40px;
+  border: 0; background: none;
+  font: 400 32px/1 var(--serif); color: var(--ink);
+  cursor: pointer;
+}
+.modal__title { font-size: 44px; line-height: 52px; text-align: center; letter-spacing: 4px; }
+.modal__sub { text-align: center; font-weight: 700; margin: 4px 0 20px; }
+
+.form { display: flex; flex-direction: column; gap: 16px; }
+.field { display: flex; flex-direction: column; gap: 6px; border: 0; margin: 0; padding: 0; }
+.field > span, .field legend { font-weight: 700; font-size: 17px; padding: 0; }
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1px solid var(--hotel-line);
+  border-radius: 12px;
+  background: #fffdfb;
+  color: var(--ink);
+  font: 500 17px/1.3 var(--serif);
+}
+.field textarea { resize: vertical; }
+.field input:focus,
+.field select:focus,
+.field textarea:focus { outline: 2px solid var(--accent); outline-offset: 0; border-color: var(--accent); }
+.field input[aria-invalid="true"] { border-color: #b3261e; }
+
+.field--choice { gap: 8px; }
+.choice {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  cursor: pointer;
+  font-size: 17px;
+}
+.choice:has(input:checked) { border-color: var(--accent); background: #fbeee6; }
+.choice input { accent-color: var(--btn); width: 18px; height: 18px; margin: 0; }
+
+.form__attending { display: flex; flex-direction: column; gap: 16px; }
+.form__attending[hidden] { display: none; }
+.form__error { color: #b3261e; font-weight: 700; text-align: center; }
+.form__submit { align-self: center; margin-top: 4px; min-width: 200px; }
+.form__submit[disabled] { opacity: .6; cursor: progress; }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+
+.modal__done { display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center; padding: 8px 0; }
+.modal__done[hidden] { display: none; }
+.modal__done-text { font-size: 19px; line-height: 1.4; }
+
+@media (min-width: 760px) { .mbr { display: none; } }
+.modal__title:focus { outline: none; }

@@ -1,0 +1,7 @@
+.figma-token
+node_modules/
+.env*
+.vercel
+_figma/
+/Website PC.png
+/website-Mobile.png
