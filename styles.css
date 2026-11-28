@@ -83,16 +83,24 @@ a { color: inherit; }
    HERO
    ========================================================= */
 .hero { position: relative; z-index: 2; }
-.hero__inner { position: relative; height: calc(770 * var(--m)); }
+.hero__inner {
+  position: relative;
+  /* Fill the screen; never shorter than the 412×770 design */
+  --extra: max(0px, 100vh - 770 * var(--m));
+  height: calc(770 * var(--m) + var(--extra));
+}
+@supports (height: 100svh) {
+  .hero__inner { --extra: max(0px, 100svh - 770 * var(--m)); }
+}
 
 .hero__top img,
 .hero__bottom img { position: absolute; height: auto; }
 .hero__top img    { left: calc(-25 * var(--m)); top: 0;                     width: calc(462 * var(--m)); }
-.hero__bottom img { left: calc(-51 * var(--m)); top: calc(333 * var(--m)); width: calc(513 * var(--m)); }
+.hero__bottom img { left: calc(-51 * var(--m)); bottom: calc(-76 * var(--m)); width: calc(513 * var(--m)); }
 
 .hero__body {
   position: absolute;
-  inset: calc(104 * var(--m)) 16px auto;
+  inset: calc(104 * var(--m) + var(--extra) * .35) 16px auto;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -205,8 +213,8 @@ a { color: inherit; }
   white-space: nowrap;
 }
 .tl img { width: 40px; height: 40px; }
-.tl b { font-weight: 700; font-size: 16px; line-height: 19px; margin-top: 2px; }
-.tl time { font-size: 12px; line-height: 15px; }
+.tl b { font-weight: 700; font-size: 19px; line-height: 23px; margin-top: 2px; }
+.tl time { font-size: 15px; line-height: 18px; }
 .tl::after { content: ""; position: absolute; top: 42px; width: 20px; height: 1px; background: var(--line); }
 .tl--l { right: calc(332px - 99px); align-items: flex-end; text-align: right; }
 .tl--l::after { right: -27px; }
@@ -371,25 +379,30 @@ a { color: inherit; }
    DESKTOP ≥ 760px
    ========================================================= */
 @media (min-width: 760px) {
-  /* Hero scales with the 1440 frame */
-  .hero__inner { height: calc(1024 * var(--d)); }
+  /* Exactly one screen tall; text shrinks on short screens (--h) so it fits between the garlands */
+  .hero { --h: min(var(--d), 100vh / 1024); }
+  @supports (height: 100svh) { .hero { --h: min(var(--d), 100svh / 1024); } }
+  .hero__inner { height: 100vh; height: 100svh; min-height: 560px; }
   .hero__top img    { left: calc(-38 * var(--d)); top: calc(-320 * var(--d)); width: calc(1514 * var(--d)); }
-  .hero__bottom img { left: calc(-13 * var(--d)); top: calc(538 * var(--d));  width: calc(1467 * var(--d)); }
-  .hero__body { inset: calc(280 * var(--d)) 16px auto; }
-  .hero__kicker { font-size: max(16px, calc(24 * var(--d))); }
+  .hero__bottom img { left: calc(-13 * var(--d)); top: auto; bottom: calc(-238 * var(--d)); width: calc(1467 * var(--d)); }
+  .hero__body {
+    inset: calc(110 * var(--d)) 16px calc(150 * var(--d));
+    justify-content: center;
+  }
+  .hero__kicker { font-size: max(16px, calc(24 * var(--h))); }
   .hero__names {
     flex-direction: row;
     align-items: center;
-    gap: calc(40 * var(--d));
-    margin-top: calc(40 * var(--d));
-    font-size: max(46px, calc(80 * var(--d)));
+    gap: calc(40 * var(--h));
+    margin-top: calc(40 * var(--h));
+    font-size: max(46px, calc(80 * var(--h)));
   }
   .hero__names span { line-height: 1.25; }
-  .hero__amp { font-size: max(22px, calc(36 * var(--d))); line-height: 1.25 !important; }
-  .hero__date { margin-top: calc(40 * var(--d)); font-size: max(22px, calc(36 * var(--d))); line-height: 1; }
-  .hero__place { margin-top: calc(40 * var(--d)); font-size: max(16px, calc(24 * var(--d))); }
-  .hero__more { margin-top: calc(64 * var(--d)); font-size: max(16px, calc(24 * var(--d))); }
-  .hero__more img { width: max(44px, calc(62 * var(--d))); }
+  .hero__amp { font-size: max(22px, calc(36 * var(--h))); line-height: 1.25 !important; }
+  .hero__date { margin-top: calc(40 * var(--h)); font-size: max(22px, calc(36 * var(--h))); line-height: 1; }
+  .hero__place { margin-top: calc(40 * var(--h)); font-size: max(16px, calc(24 * var(--h))); }
+  .hero__more { margin-top: calc(64 * var(--h)); font-size: max(16px, calc(24 * var(--h))); }
+  .hero__more img { width: max(44px, calc(62 * var(--h))); }
 
   /* Welcome */
   .welcome { padding: 200px 40px 80px; }

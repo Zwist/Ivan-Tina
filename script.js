@@ -1,5 +1,20 @@
 (() => {
+  /* ---------- Always open at the top (hero) ---------- */
+  // Browsers restore the old scroll position or jump to a #hash on load; the invitation should start on the hero.
+  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+  if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+  window.scrollTo(0, 0);
+  window.addEventListener("load", () => window.scrollTo(0, 0));
 
+  // In-page links scroll smoothly without putting a #hash in the address bar.
+  document.querySelectorAll('a[href^="#"]').forEach((a) => {
+    a.addEventListener("click", (e) => {
+      const target = document.querySelector(a.getAttribute("href"));
+      if (!target) return;
+      e.preventDefault();
+      target.scrollIntoView({ behavior: "smooth" });
+    });
+  });
 
   /* ---------- Reveal on scroll ---------- */
   const revealEls = document.querySelectorAll(".reveal");
@@ -53,6 +68,7 @@
     errorEl.hidden = true;
     if (typeof dialog.showModal === "function") dialog.showModal();
     else dialog.setAttribute("open", "");
+    dialog.querySelector(".modal__title").focus({ preventScroll: true });
     document.body.style.overflow = "hidden";
   };
   const closeDialog = () => {
