@@ -7,7 +7,7 @@
   window.addEventListener("load", () => window.scrollTo(0, 0));
 
   // In-page links scroll smoothly without putting a #hash in the address bar.
-  document.querySelectorAll('a[href^="#"]').forEach((a) => {
+  document.querySelectorAll('a[href^="#"]:not([data-open-rsvp])').forEach((a) => {
     a.addEventListener("click", (e) => {
       const target = document.querySelector(a.getAttribute("href"));
       if (!target) return;
@@ -35,23 +35,51 @@
     revealEls.forEach((el) => el.classList.add("is-visible"));
   }
 
+  const t = (k) => window.WEDDING_MSG(k);
+
   /* ---------- Add to calendar ---------- */
-  // Apple devices open the .ics directly in Calendar; everyone else gets Google Calendar.
+  // Apple devices open the .ics directly in Calendar; everyone else gets Google Calendar. Text follows the page language.
   const cal = document.getElementById("add-calendar");
   const isApple = /iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent);
-  if (cal && !isApple) {
+  const updateCalendar = () => {
+    if (!cal) return;
+    if (isApple) {
+      cal.href = t("ics");
+      return;
+    }
     const p = new URLSearchParams({
       action: "TEMPLATE",
-      text: "Tina & Ivan's Wedding",
+      text: t("calText"),
       dates: "20270509T130000Z/20270509T220000Z",
-      details: "We're getting married! Guest arrival 3:00 PM, ceremony 4:30 PM.",
-      location: "Vila Jugovo S, Beogradski put bb, Smederevo, Serbia",
+      details: t("calDetails"),
+      location: t("calLocation"),
     });
     cal.href = "https://calendar.google.com/calendar/render?" + p.toString();
     cal.removeAttribute("download");
     cal.target = "_blank";
     cal.rel = "noopener";
-  }
+  };
+
+  /* ---------- RSVP button: Google Form when configured, otherwise the built-in form ---------- */
+  const rsvpForms = (window.WEDDING_CONFIG || {}).rsvpForms || {};
+  const updateRsvpLinks = () => {
+    const url = rsvpForms[window.WEDDING_LANG] || rsvpForms.en;
+    document.querySelectorAll("a[data-open-rsvp]").forEach((a) => {
+      if (url) {
+        a.href = url;
+        a.target = "_blank";
+        a.rel = "noopener";
+        a.removeAttribute("role");
+      } else {
+        a.href = "#rsvp";
+        a.removeAttribute("target");
+      }
+    });
+  };
+
+  const onLang = () => { updateCalendar(); updateRsvpLinks(); };
+  onLang();
+  document.addEventListener("langchange", onLang);
 
   /* ---------- RSVP dialog ---------- */
   const dialog = document.getElementById("rsvp-dialog");
@@ -62,7 +90,9 @@
   const attendingBlock = form.querySelector(".form__attending");
   const submitBtn = form.querySelector(".form__submit");
 
-  const openDialog = () => {
+  const openDialog = (e) => {
+    if (e && e.currentTarget.target === "_blank") return; // Google Form link opens in a new tab
+    if (e) e.preventDefault();
     form.hidden = false;
     done.hidden = true;
     errorEl.hidden = true;
@@ -103,8 +133,8 @@
     const attending = fd.get("attending");
     const nameInput = form.elements.full_name;
     nameInput.setAttribute("aria-invalid", name ? "false" : "true");
-    if (!name) return showError("Please enter your name.");
-    if (!attending) return showError("Please let us know if you will attend.");
+    if (!name) return showError(t("errName"));
+    if (!attending) return showError(t("errAttend"));
 
     const yes = attending === "yes";
     const payload = {
@@ -118,7 +148,8 @@
 
     const { supabaseUrl, supabaseKey } = window.WEDDING_CONFIG || {};
     submitBtn.disabled = true;
-    submitBtn.textContent = "Sending…";
+    const btnLabel = submitBtn.textContent;
+    submitBtn.textContent = t("sending");
     try {
       const res = await fetch(supabaseUrl + "/rest/v1/rsvps", {
         method: "POST",
@@ -131,19 +162,17 @@
       });
       if (!res.ok) throw new Error("HTTP " + res.status + " " + (await res.text()));
 
-      doneText.textContent = yes
-        ? `We can't wait to celebrate with you, ${name.split(" ")[0]}!`
-        : `We'll miss you, ${name.split(" ")[0]}. Thank you for letting us know.`;
+      doneText.textContent = t(yes ? "doneYes" : "doneNo")(name.split(" ")[0]);
       form.reset();
       attendingBlock.hidden = true;
       form.hidden = true;
       done.hidden = false;
     } catch (err) {
       console.error(err);
-      showError("Something went wrong. Please try again, or contact us directly.");
+      showError(t("errSend"));
     } finally {
       submitBtn.disabled = false;
-      submitBtn.textContent = "Send RSVP";
+      submitBtn.textContent = btnLabel;
     }
   });
 })();
