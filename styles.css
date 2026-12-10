@@ -669,3 +669,26 @@ html[lang="sr"] .rsvp__title { letter-spacing: 1px; }
 
 @media (min-width: 760px) { .mbr { display: none; } }
 .modal__title:focus { outline: none; }
+
+/* Separator between Ceremony and Program (desktop, when the two columns sit side by side) */
+@media (min-width: 900px) {
+  .duo { position: relative; }
+  .duo::before,
+  .duo::after { content: ""; position: absolute; left: 50%; pointer-events: none; }
+  .duo::before {
+    top: 150px;
+    bottom: 110px;
+    width: 1px;
+    transform: translateX(-50%);
+    background: linear-gradient(to bottom, transparent, #b98a5e 18%, #b98a5e 82%, transparent);
+  }
+  .duo::after {
+    top: calc((100% + 40px) / 2);
+    width: 12px;
+    height: 12px;
+    transform: translate(-50%, -50%) rotate(45deg);
+    border: 1px solid #b98a5e;
+    background: #f2dbc7;
+    box-shadow: 0 0 0 4px var(--bg);
+  }
+}
