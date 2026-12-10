@@ -23,11 +23,16 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Infant:wght@400;500;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
 
-  <link rel="preload" as="image" href="assets/img/hero-top-mobile.webp" media="(max-width: 759px)">
-  <link rel="preload" as="image" href="assets/img/hero-top.webp" media="(min-width: 760px)">
+  <link rel="preload" as="image" href="assets/img/anim/hero-top-mobile-base.webp" media="(max-width: 759px)">
+  <link rel="preload" as="image" href="assets/img/anim/hero-top-mobile-roses.webp" media="(max-width: 759px)">
+  <link rel="preload" as="image" href="assets/img/anim/hero-top-base.webp" media="(min-width: 760px)">
+  <link rel="preload" as="image" href="assets/img/anim/hero-top-roses.webp" media="(min-width: 760px)">
 
   <link rel="stylesheet" href="styles.css">
-  <script>document.documentElement.classList.add("js");</script>
+  <script>
+    document.documentElement.classList.add("js");
+    if (!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) document.documentElement.classList.add("motion");
+  </script>
 </head>
 <body>
 <main class="page">
@@ -35,13 +40,22 @@
   <!-- ============ HERO ============ -->
   <section class="hero" aria-label="Tina &amp; Ivan are getting married">
     <div class="hero__inner">
+      <!-- Each ornament = base (without the rose cores) + roses layer; hero-anim.js makes the roses bloom -->
       <picture class="hero__top deco">
-        <source media="(min-width: 760px)" srcset="assets/img/hero-top.webp">
-        <img src="assets/img/hero-top-mobile.webp" alt="" fetchpriority="high">
+        <source media="(min-width: 760px)" srcset="assets/img/anim/hero-top-base.webp">
+        <img src="assets/img/anim/hero-top-mobile-base.webp" alt="" fetchpriority="high">
+      </picture>
+      <picture class="hero__top hero__roses hero__roses--top deco">
+        <source media="(min-width: 760px)" srcset="assets/img/anim/hero-top-roses.webp">
+        <img src="assets/img/anim/hero-top-mobile-roses.webp" alt="" fetchpriority="high">
       </picture>
       <picture class="hero__bottom deco">
-        <source media="(min-width: 760px)" srcset="assets/img/hero-bottom.webp">
-        <img src="assets/img/hero-bottom-mobile.webp" alt="">
+        <source media="(min-width: 760px)" srcset="assets/img/anim/hero-bottom-base.webp">
+        <img src="assets/img/anim/hero-bottom-mobile-base.webp" alt="">
+      </picture>
+      <picture class="hero__bottom hero__roses hero__roses--bottom deco">
+        <source media="(min-width: 760px)" srcset="assets/img/anim/hero-bottom-roses.webp">
+        <img src="assets/img/anim/hero-bottom-mobile-roses.webp" alt="">
       </picture>
 
       <nav class="lang" aria-label="Language / Jezik">
@@ -265,6 +279,7 @@
 
 <script src="config.js"></script>
 <script src="i18n.js"></script>
+<script src="hero-anim.js"></script>
 <script src="script.js" defer></script>
 </body>
 </html>
