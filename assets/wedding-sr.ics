@@ -8,13 +8,13 @@ UID:tina-ivan-wedding-20270509@wedding
 DTSTAMP:20261208T000000Z
 DTSTART:20270509T130000Z
 DTEND:20270509T220000Z
-SUMMARY:Venčanje Tine i Ivana
-DESCRIPTION:Venčavamo se! Dolazak gostiju u 15:00\, ceremonija u 16:30.
+SUMMARY:Tinino i Ivanovo venčanje
+DESCRIPTION:Nadamo se da ćete ovaj dan proslaviti sa nama!\n\nAdresa venčanja: Vila Jugovo S\, Smederevo\nDatum venčanja: 09.05.2027.\nDoček gostiju: 15:00\n\nMolimo da odgovorite do 23. Aprila 2027
 LOCATION:Vila Jugovo S\, Beogradski put bb\, Smederevo\, Srbija
 BEGIN:VALARM
 TRIGGER:-P1D
 ACTION:DISPLAY
-DESCRIPTION:Sutra je venčanje Tine i Ivana
+DESCRIPTION:Sutra je Tinino i Ivanovo venčanje
 END:VALARM
 END:VEVENT
 END:VCALENDAR

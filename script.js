@@ -47,6 +47,8 @@
       cal.href = t("ics");
       return;
     }
+    const links = (window.WEDDING_CONFIG || {}).calendarLinks || {};
+    const fixed = links[window.WEDDING_LANG] || links.en;
     const p = new URLSearchParams({
       action: "TEMPLATE",
       text: t("calText"),
@@ -54,7 +56,7 @@
       details: t("calDetails"),
       location: t("calLocation"),
     });
-    cal.href = "https://calendar.google.com/calendar/render?" + p.toString();
+    cal.href = fixed || "https://calendar.google.com/calendar/render?" + p.toString();
     cal.removeAttribute("download");
     cal.target = "_blank";
     cal.rel = "noopener";

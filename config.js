@@ -10,4 +10,10 @@ window.WEDDING_CONFIG = {
     en: "",
     sr: "",
   },
+
+  // "Add to Calendar" links (Google Calendar). Apple devices get the matching .ics file instead.
+  calendarLinks: {
+    en: "https://calendar.google.com/calendar/u/0/r/eventedit?text=Tina+%26+Ivan%27s+Wedding&dates=20270509T150000/20270510T000000&ctz=Europe/Belgrade&location=Vila+Jugovo+S,+Beogradski+put+bb,+Smederevo,+Serbia&details=We+hope+you+will+celebrate+this+day+with+us!%0A%0AWedding+Address:+Vila+Jugovo+S,+Smederevo,+Serbia%0AWedding+Date:+09.05.2027.%0AGuest+Arrival:+3:00+PM%0A%0AKindly+Respond+by+23rd+of+April+2027",
+    sr: "https://calendar.google.com/calendar/u/0/r/eventedit?text=Tinino+i+Ivanovo+ven%C4%8Danje&dates=20270509T150000/20270510T000000&ctz=Europe/Belgrade&location=Vila+Jugovo+S,+Beogradski+put+bb,+Smederevo,+Serbia&details=Nadamo+se+da+%C4%87ete+ovaj+dan+proslaviti+sa+nama!%0A%0AAdresa+ven%C4%8Danja:+Vila+Jugovo+S,+Smederevo%0ADatum+ven%C4%8Danja:+09.05.2027.%0ADo%C4%8Dek+gostiju:+15:00%0A%0AMolimo+da+odgovorite+do+23.+Aprila+2027",
+  },
 };
