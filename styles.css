@@ -200,7 +200,7 @@ html[lang="sr"] .welcome__names .amp { font-size: 28px; vertical-align: .15em; m
    CEREMONY + PROGRAM
    ========================================================= */
 .section-title { font-size: 32px; line-height: 40px; text-align: center; letter-spacing: -.3px; }
-.section-title--lg { font-size: 36px; line-height: 45px; }
+.section-title--lg { font-size: 32px; line-height: 40px; }
 .section-sub { text-align: center; }
 
 .ceremony { padding: 40px 0; display: flex; flex-direction: column; align-items: center; }
@@ -274,7 +274,7 @@ html[lang="sr"] .welcome__names .amp { font-size: 28px; vertical-align: .15em; m
   align-items: center;
   text-align: center;
 }
-.card__title { font-size: 40px; line-height: 50px; }
+.card__title { font-size: 32px; line-height: 40px; }
 .card__title--sm { font-size: 32px; line-height: 40px; }
 .card__title--sm .amp { font-size: 20px; vertical-align: .3em; margin: 0 .7em; }
 .card__kicker { font-weight: 600; font-size: 20px; line-height: 24px; }
@@ -366,7 +366,7 @@ html[lang="sr"] .welcome__names .amp { font-size: 28px; vertical-align: .15em; m
   text-align: center;
   padding: 0 calc(48 * var(--m));
 }
-.rsvp__title { font-size: 36px; line-height: 45px; letter-spacing: 6px; text-shadow: 0 2px 2px rgba(0, 0, 0, .25); }
+.rsvp__title { font-size: 32px; line-height: 40px; letter-spacing: 6px; text-shadow: 0 2px 2px rgba(0, 0, 0, .25); }
 html[lang="sr"] .rsvp__title { letter-spacing: 1px; }
 .rsvp__panel p { margin-top: 36px; font-size: 20px; line-height: 24px; text-shadow: 0 1px 2.8px rgba(0, 0, 0, .5); }
 .rsvp__panel .rsvp__deadline { margin-top: 24px; font-weight: 700; }
@@ -565,7 +565,9 @@ html[lang="sr"] .rsvp__title { letter-spacing: 1px; }
   .rsvp__ribbon--l { left: -361px; }
   .rsvp__ribbon--r { left: 328px; transform: scaleX(-1); }
   .rsvp__panel { left: 36px; top: 93px; width: 500px; height: 453px; padding: 0 40px; color: #e6e0e9; }
-  .rsvp__title { font-size: 40px; line-height: 40px; }
+  .rsvp__title { font-size: 36px; line-height: 45px; }
+  /* Section titles: 36px on desktop (Figma 2026-12-11), 32px on mobile */
+  .section-title, .card__title, .card__title--sm { font-size: 36px; line-height: 45px; }
   .rsvp__panel p { font-size: 22px; line-height: 27px; margin-top: 48px; }
   .rsvp__panel .rsvp__deadline { margin-top: 24px; }
   .rsvp__btn { margin-top: 58px; }
