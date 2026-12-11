@@ -7,8 +7,8 @@ window.WEDDING_CONFIG = {
   // Google Form links for the RSVP button. Paste the full "https://docs.google.com/forms/d/e/…/viewform" links here.
   // While a link is empty, the button opens the built-in RSVP form (answers go to Supabase → Table Editor → rsvps).
   rsvpForms: {
-    en: "",
-    sr: "",
+    en: "https://docs.google.com/forms/d/e/1FAIpQLScUD_45otpTGBvBRy2WPmbbOnlj4Ka-H0h75gOMQ6D033KbOw/viewform",
+    sr: "https://docs.google.com/forms/d/e/1FAIpQLSdhBjdicLwC9R3hfnpPcI9tilqFAl5jC9nv5dYdR7WctCfMRg/viewform",
   },
 
   // "Add to Calendar" links (Google Calendar). Apple devices get the matching .ics file instead.
