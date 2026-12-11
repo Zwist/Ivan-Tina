@@ -433,8 +433,13 @@ html[lang="sr"] .rsvp__title { letter-spacing: 1px; }
 @media (max-width: 759px) {
   /* Long Serbian labels wrap instead of running off the screen */
   .tl { white-space: normal; width: max-content; max-width: 138px; }
-  html[lang="sr"] .end__title { padding: 0 44px; }
-  .end__text { padding: 0 32px; }
+  /* End section scales with the screen like the 412px Figma frame, so the text never runs into the doves */
+  .end__title { font-size: calc(32 * var(--m)); line-height: calc(36 * var(--m)); padding: 0 calc(52 * var(--m)); }
+  html[lang="sr"] .end__title { padding: 0 calc(60 * var(--m)); }
+  .end__text { font-size: calc(16 * var(--m)); line-height: calc(19 * var(--m)); padding: 0 calc(44 * var(--m)); margin-top: calc(32 * var(--m)); }
+  .end__dove { top: calc(-45 * var(--m)); width: calc(221 * var(--m)); }
+  .end__dove--l { left: calc(-75 * var(--m)); }
+  .end__dove--r { right: calc(-75 * var(--m)); }
 }
 
 @media (max-width: 380px) {
